@@ -22,6 +22,7 @@ Exponent    = Integer
 Non-LL(1) EBNF:
 ```
 Statement = AddTerm
+CnvTerm   = AddTerm (':' CnvTerm)*
 AddTerm   = MulTerm ('+' AddTerm)*
           | MulTerm ('-' AddTerm)*
 MulTerm   = ExpTerm ('*' MulTerm)*
@@ -34,4 +35,27 @@ Unit      = UnitTerm ('*' Unit)*
           | UnitTerm ('/' Unit)*
 UnitTerm  = Symbol
           | Symbol '^' Integer
+```
+
+# Desired Syntax
+
+## Input Format
+Non-LL(1) EBNF:
+```
+Statement     = MathStatement
+              | EditStatement
+MathStatement = MathCnvTerm
+MathCnvTerm   = MathAddTerm (':' MathCnvTerm)*
+MathAddTerm   = MathMulTerm ('+' MathAddTerm)*
+              | MathMulTerm ('-' MathAddTerm)*
+MathMulTerm   = MathExpTerm ('*' MathMulTerm)*
+              | MathExpTerm ('/' MathMulTerm)*
+MathExpTerm   = MathRegTerm ('^' MathExpTerm)*
+              | '(' MathAddTerm ')'
+MathRegTerm   = Float Unit*
+              | Unit Unit*
+Unit          = Symbol
+              | Symbol '^' Integer
+              | Symbol '^' IntegerExpr
+
 ```
